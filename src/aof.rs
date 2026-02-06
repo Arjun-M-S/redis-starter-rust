@@ -32,7 +32,7 @@ impl Aof {
         );
 
         self.file.write_all(command.as_bytes())?;
-        self.file.flush()?;
+        // self.file.flush()?;
         Ok(())
     }
     

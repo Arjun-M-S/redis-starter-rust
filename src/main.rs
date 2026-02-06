@@ -40,14 +40,14 @@ async fn main(){
                         });
                     }
 
-                    Err(e) => {
-                        println!("There was an error accepting connections : {e}");
+                    Err(_) => {
+                        // println!("There was an error accepting connections : {e}");
                     }
                 }
             }
         }
-        Err(error) => {
-            println!("There was an error during binding the Listener : {error}");
+        Err(_) => {
+            // println!("There was an error during binding the Listener : {error}");
         } 
     }
 }
@@ -58,8 +58,8 @@ async fn process(mut socket : TcpStream ,  db :Arc<Mutex<HashMap<String , String
         let n = match socket.read(&mut buf).await {
             Ok(0) => return, 
             Ok(n) => n,    
-            Err(e) => {
-                println!("failed to read from socket; err = {:?}", e);
+            Err(_) => {
+                // println!("failed to read from socket; err = {:?}", e);
                 return;
             }
         };
@@ -99,7 +99,7 @@ async fn process(mut socket : TcpStream ,  db :Arc<Mutex<HashMap<String , String
                 socket.write_all(b"+PONG\r\n").await.unwrap();
             }
             Command::Invalid =>{
-                println!("Command invalid");
+                // println!("Command invalid");
                 socket.write_all(b"-ERR unknown command\r\n").await.unwrap();
             }
             Command::Commanddocs() =>{
@@ -116,11 +116,11 @@ fn parse_string(buf : &[u8]) -> Command{
         Ok(input)=> {
             let parts : Vec<&str>= input.trim().split("\r\n").collect();
             if parts.len() < 3{
-                println!("1");
+                // println!("1");
                 return Command::Invalid
             }
             let command_name = parts[2].to_ascii_uppercase();
-            println!("{command_name}");
+            // println!("{command_name}");
             match command_name.as_str(){
                 "GET" => {
                     if parts.len() >= 5{
