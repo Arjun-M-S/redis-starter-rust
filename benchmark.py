@@ -43,9 +43,9 @@ def run_benchmark():
         sock.close()
         
     except ConnectionRefusedError:
-        print("❌ Could not connect. Is your Rust server running?")
+        print("Could not connect. Is your Rust server running?")
     except Exception as e:
-        print(f"❌ Error: {e}")
+        print(f"Error: {e}")
 
 if __name__ == "__main__":
     run_benchmark()
